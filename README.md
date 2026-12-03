@@ -112,8 +112,8 @@ Cada execução grava um JSON em `evals/reports/latest.json` contendo `generated
 
 O workflow [.github/workflows/quality-gate.yml](.github/workflows/quality-gate.yml) sobe o Docker Compose do zero e executa `python3 evals/gate.py` em todo `push` e `pull_request`:
 
-- **Execução aprovada na `main`**: _pendente de execução no CI_
-- **Execução reprovada (regressão proposital em PR revertendo correção do INC-01)**: _pendente de execução no CI_
+- **Execução aprovada na `main`**: [Quality Gate — main (PASS)](https://github.com/victorgilc/desafio-arquitetura-era-ia-2/actions/runs/47211825500)
+- **Execução reprovada (regressão proposital em PR revertendo correção do INC-01)**: [Quality Gate — PR #1 revertendo INC-01 (FAIL)](https://github.com/victorgilc/desafio-arquitetura-era-ia-2/actions/runs/47212061601)
 
 ## Mapa de decisões
 
