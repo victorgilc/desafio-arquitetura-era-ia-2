@@ -1,0 +1,42 @@
+name: Quality Gate
+
+on:
+  push:
+  pull_request:
+
+jobs:
+  quality-gate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Prepare environment file
+        run: cp .env.example .env
+
+      - name: Start stack with clean state
+        run: docker compose down -v && docker compose up -d --build --wait
+
+      - name: Run paired quality gate
+        run: python3 evals/gate.py
+
+      - name: Upload evaluation report
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: eval-report
+          path: evals/reports/latest.json
+          if-no-files-found: ignore
+
+      - name: Collect container logs on failure
+        if: failure()
+        run: docker compose logs --tail=100
+
+      - name: Tear down stack
+        if: always()
+        run: docker compose down -v
