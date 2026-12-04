@@ -74,7 +74,8 @@ def evaluate_gate(report: dict[str, Any], baseline_by_id: dict[str, dict[str, An
                 incident_failures += 1
                 failed_rule = True
 
-        lines.append(f"{now_status:5s} {item_id}{inc_tag:<10s} baseline: {base_status:4s}  agora: {now_status}")
+        label = f"{item_id}{inc_tag}"
+        lines.append(f"{now_status:5s} {label:<46s} baseline: {base_status:4s}  agora: {now_status}")
         if failed_rule or now_status != "PASS":
             reason = item.get("reason") or "falha sem motivo detalhado"
             lines.append(f"     motivo: {reason}")
@@ -83,7 +84,8 @@ def evaluate_gate(report: dict[str, Any], baseline_by_id: dict[str, dict[str, An
         if base_id not in current_by_id:
             missing_items += 1
             inc_tag = f" ({base_item['incident']})" if base_item.get("incident") else ""
-            lines.append(f"ERROR {base_id}{inc_tag:<10s} baseline: {base_item['status']:4s}  agora: AUSENTE")
+            label = f"{base_id}{inc_tag}"
+            lines.append(f"ERROR {label:<46s} baseline: {base_item['status']:4s}  agora: AUSENTE")
             lines.append("     motivo: item presente na baseline não foi executado nesta rodada")
 
     problems: list[str] = []

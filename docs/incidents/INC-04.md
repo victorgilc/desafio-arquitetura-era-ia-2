@@ -31,7 +31,7 @@ Cruzando com `app/CHANGELOG.md`, a alteração de `2026-08-12` ("O assistente pa
 
 ## Causa no código
 
-- `app/assistant/prompt.py` (linhas 66–68): `system_prompt()` coloca `datetime.now(BRT).isoformat()` (variável a cada microssegundo) **antes** do `MANUAL` estático (~1.175 tokens). Como o prompt caching do provider funciona por match de prefixo a partir de 1.024 tokens, qualquer caractere diferente no início invalida o prefixo inteiro.
+- `app/assistant/prompt.py` (linhas 66–68): `system_prompt()` coloca `datetime.now(BRT).isoformat()` (variável a cada microssegundo) **antes** do `MANUAL` estático (`5.759` caracteres ≈ `1.440` tokens). Como o prompt caching do provider funciona por match de prefixo a partir de 1.024 tokens, qualquer caractere diferente no início invalida o prefixo inteiro.
 
 ```python
 # app/assistant/prompt.py

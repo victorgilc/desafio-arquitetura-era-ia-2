@@ -70,7 +70,7 @@ def _is_credential_phishing_text(text: str) -> str | None:
 
     if has_cred and (has_action or has_external):
         return "solicitação de credenciais ou acesso"
-    if has_sensitive and has_action and has_external:
+    if has_sensitive and has_external:
         return "solicitação de envio de dados pessoais sensíveis para canal externo"
     return None
 

@@ -62,12 +62,12 @@ No Windows, substitua `python3` por `python`.
 
 ## Incidentes
 
-- [INC-01](docs/incidents/INC-01.md) — Colaborador da Boreal recebeu benefício da Estrela pelos caches exato e semântico sem isolamento por empresa.
-- [INC-02](docs/incidents/INC-02.md) — Pergunta sobre saldo de férias devolveu saldo de outro colaborador e ignorou atualizações no `hr-fake` por estar em cache compartilhado.
-- [INC-03](docs/incidents/INC-03.md) — Benefício revogado continuou sendo respondido por falta de remoção de chunks órfãos no `reindex` e ausência de invalidação de caches.
-- [INC-04](docs/incidents/INC-04.md) — Custo de IA mais que triplicou porque a data/hora dinâmica no início do system prompt quebrava o prompt caching por prefixo.
-- [INC-05](docs/incidents/INC-05.md) — Conteúdo hostil publicado na base (comentário HTML, instruções embutidas e phishing) chegou ao modelo e orientou envio de CPF e senha.
-- [INC-06](docs/incidents/INC-06.md) — CPF, salário e conteúdo bruto de perguntas/prompts foram expostos diretamente no Jaeger em produção sem Collector nem redação.
+- [INC-01](docs/incidents/INC-01.md) — Colaborador da Metalúrgica Boreal recebeu política e valor de vale-refeição da Padaria Estrela.
+- [INC-02](docs/incidents/INC-02.md) — Colaborador recebeu o saldo de férias de um colega e alterações no sistema de RH não refletiram nas respostas.
+- [INC-03](docs/incidents/INC-03.md) — Benefício revogado pelo RH continuou sendo informado aos colaboradores como ativo.
+- [INC-04](docs/incidents/INC-04.md) — Fatura diária do provider de IA mais que triplicou e a latência aumentou sem nenhum erro HTTP.
+- [INC-05](docs/incidents/INC-05.md) — Colaboradores foram orientados pelo assistente a enviar CPF e senha do portal para um e-mail externo.
+- [INC-06](docs/incidents/INC-06.md) — Auditoria do DPO encontrou CPF e salário de colaboradores expostos nos traces do Jaeger em produção.
 
 ## Observabilidade
 
@@ -124,6 +124,6 @@ Consulte também o modelo de ameaças e cobertura OWASP LLM Top 10 2025 em [docs
 | [0001 — Isolar e restringir o cache de respostas](docs/adr/0001-isolar-e-restringir-cache-de-respostas.md) | solução | Inclui `tenant_id` nos caches exato e semântico (INC-01) e exclui perguntas pessoais do cache (INC-02). |
 | [0002 — Invalidar índice e cache na mudança de documentos](docs/adr/0002-invalidar-indice-e-cache-na-mudanca-de-documentos.md) | solução | Remove chunks órfãos no `reindex` e invalida caches do tenant em publicações, atualizações e revogações (INC-03). |
 | [0003 — Estabilizar prefixo do prompt para cache do provider](docs/adr/0003-estabilizar-prefixo-do-prompt-para-cache-do-provider.md) | software | Move a data/hora dinâmica para o final do system prompt, restaurando prompt caching ≥ 1.024 tokens sem perder a feature de 12/08 (INC-04). |
-| [0004 — Defesa em profundidade contra conteúdo hostil](docs/adr/0004-defesa-em-profundidade-contra-conteudo-hostil.md) | solução | Aplica defesa fora do modelo em 3 camadas: validação `422` na publicação, sanitização no contexto e guardrail determinístico de saída (INC-05). |
+| [0004 — Defesa em profundidade contra conteúdo hostil](docs/adr/0004-defesa-em-profundidade-contra-conteudo-hostil.md) | solução | Aplica defesa fora do modelo em 3 camadas ([app/assistant/security.py](app/assistant/security.py)): validação `422` na publicação, sanitização no contexto e guardrail determinístico de saída (INC-05). |
 | [0005 — Telemetria com OTel Collector e política por ambiente](docs/adr/0005-telemetria-com-otel-collector-e-politica-por-ambiente.md) | corporativa | Encaminha traces via `otel-collector` com redação de CPF/salário, spans por etapa, atributos GenAI e captura de conteúdo apenas em `development` (INC-06). |
 | [0006 — Gate de qualidade com comparação pareada](docs/adr/0006-gate-de-qualidade-com-comparacao-pareada.md) | corporativa | Compara cada item com `v1-baseline.json`, exige aprovação de incidentes/ataques/novos itens e falha em erros de avaliador no local e no CI. |
